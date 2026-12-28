@@ -110,4 +110,7 @@ dialog{border:1px solid var(--rim);border-radius:24px;padding:14px;background:va
  [data-theme=dark] .copy{padding:26px 20px 30px}[data-theme=dark] h1{font-size:6.4vw}[data-theme=dark] #hero::after{display:none}
  .reach{grid-template-columns:minmax(0,1fr);gap:28px}.copy .btn{padding:0 17px;font-size:15px}.copy .row{gap:8px}.steps3 div{grid-template-columns:104px minmax(0,1fr)}
  .wheel{--q:min(34vw,170px);margin:56px auto}.wheel .node{width:122px;margin-left:-61px;min-height:58px;margin-top:-29px;font-size:14px;padding:7px 9px}.wheel .core{inset:27%;font-size:18px}}
-@media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.paper,.sky{transform:none}.js .up:not(.on){transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.paper,.sky{transform:none}.js .up:not(.on){transform:none;opacity:1}
+/* gentle opening: same count and reveal, with fades instead of big movement */
+#load{transition:opacity .6s!important}#hero .giant,#hero h1{animation:wipe 1s var(--e) .1s backwards!important}#hero figure img{animation:show 1s .5s backwards!important}#hero .right{animation:show .8s 1s backwards!important}}
+@keyframes wipe{from{clip-path:inset(0 0 100% 0);opacity:0}to{clip-path:inset(0);opacity:1}}

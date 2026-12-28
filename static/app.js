@@ -5,7 +5,10 @@ const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,cl=(v,a=0,b=1)
 // Opening: count to 100 while the photo and fonts load, then the name rises and the photo pops up
 const load=$('#load'),num=$('#count'),html=root.style;
 function reveal(){html.overflow='';load.classList.add('out');root.classList.add('go');setTimeout(()=>load.remove(),700)}
-if(calm||(location.hash.length>1&&document.getElementById(location.hash.slice(1)))){load.remove();root.classList.add('go')}
+// A refresh, or a link ending in #hero, starts at the top so the opening is seen; a link to a section goes straight there
+const again=performance.getEntriesByType?.('navigation')[0]?.type==='reload';
+if(again||location.hash==='#hero'){try{history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search)}catch(e){}scrollTo({top:0,behavior:'instant'})}
+if(location.hash.length>1&&document.getElementById(location.hash.slice(1))){load.remove();root.classList.add('go')}
 else{html.overflow='hidden';scrollTo(0,0);let ready=false;const ok=()=>ready=true,t0=performance.now();Promise.all([document.fonts.ready,...[...document.images].filter(i=>i.closest('#hero')&&getComputedStyle(i).display!=='none').map(i=>i.decode?.().catch(()=>{}))]).then(ok,ok);setTimeout(ok,5000);
  (function f(now){let p=cl((now-t0)/1700);p=p<.5?2*p*p:1-(2-2*p)**2/2;if(!ready)p=Math.min(p,.92);num.textContent=Math.round(p*100);if(p<1)return requestAnimationFrame(f);setTimeout(reveal,180)})(t0)}
 
