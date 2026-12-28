@@ -1,6 +1,6 @@
 # Edit your text here. Save, restart app.py, and the site updates.
-ROLE = "Finance & FinTech student with Founder’s Office experience, turning leadership priorities into execution."
-ABOUT = "I like working out how money, people and tasks fit together. I have worked in a founder’s office and led college fests, and I am now building my skills in equity research."
+ROLE = "Finance and FinTech student in Bengaluru with Founder’s Office experience, turning leadership priorities into execution."
+ABOUT = "I like working out how money, people and tasks fit together. I have worked in a founder’s office and led college fests, and I am now building my skills in finance and fintech analysis. I read the numbers and the room."
 
 LEADERSHIP = [
     ("Vybe, intercollegiate fest", "Head Coordinator", "Nov 2026",
