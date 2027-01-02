@@ -29,19 +29,20 @@ function sound(on){sb.setAttribute('aria-pressed',on);sb.setAttribute('aria-labe
 sb.onclick=()=>sound(sb.getAttribute('aria-pressed')!=='true');
 let was=false;document.addEventListener('visibilitychange',()=>{if(document.hidden){was=sb.getAttribute('aria-pressed')==='true';if(was)sound(false)}else if(was)sound(true)});
 // Light that follows the mouse: a soft glow behind the glass and a highlight on it
-const beam=$('.beam'),at=[innerWidth/2,innerHeight/2],go=[...at];
-if(matchMedia('(hover:hover) and (pointer:fine)').matches){addEventListener('pointermove',e=>{go[0]=e.clientX;go[1]=e.clientY;beam.style.opacity=1;if(calm)beam.style.translate=go[0]+'px '+go[1]+'px';const g=e.target.closest?.('.glass');if(g){const r=g.getBoundingClientRect();g.style.setProperty('--mx',e.clientX-r.left+'px');g.style.setProperty('--my',e.clientY-r.top+'px')}});root.addEventListener('pointerleave',()=>beam.style.opacity=0)}
+const beam=$('.beam'),at=[innerWidth/2,innerHeight/2],go=[...at];let raf=0;const wake=()=>{if(!calm&&!raf)raf=requestAnimationFrame(frame)};
+if(matchMedia('(hover:hover) and (pointer:fine)').matches){addEventListener('pointermove',e=>{go[0]=e.clientX;go[1]=e.clientY;wake();beam.style.opacity=1;if(calm)beam.style.translate=go[0]+'px '+go[1]+'px';const g=e.target.closest?.('.glass');if(g){const r=g.getBoundingClientRect();g.style.setProperty('--mx',e.clientX-r.left+'px');g.style.setProperty('--my',e.clientY-r.top+'px')}});root.addEventListener('pointerleave',()=>beam.style.opacity=0)}
 
-// One loop drives every scroll effect
+// One loop drives every scroll effect, and rests when nothing is moving
 const S=$$('[data-s]');let counted=false;
 function count(){if(counted)return;counted=true;const t0=performance.now(),el=$$('[data-n]');(function f(t){const p=cl((t-t0)/1300),e=1-(1-p)**4;for(const x of el)x.textContent=Math.round(x.dataset.n*e).toLocaleString('en-IN');if(p<1)requestAnimationFrame(f)})(t0)}
-function frame(){const vh=innerHeight;at[0]+=(go[0]-at[0])*.12;at[1]+=(go[1]-at[1])*.12;beam.style.translate=at[0]+'px '+at[1]+'px';
+function frame(){raf=0;const vh=innerHeight;at[0]+=(go[0]-at[0])*.12;at[1]+=(go[1]-at[1])*.12;beam.style.translate=at[0]+'px '+at[1]+'px';
  root.style.setProperty('--s',cl(scrollY/(root.scrollHeight-vh)).toFixed(4));
  for(const e of S){const b=e.getBoundingClientRect();if(b.bottom>-200&&b.top<vh+200)e.style.setProperty('--p',cl((vh-b.top)/(vh+b.height)).toFixed(4))}
- requestAnimationFrame(frame)}
-if(!calm)requestAnimationFrame(frame);
+ if(Math.abs(go[0]-at[0])+Math.abs(go[1]-at[1])>.5)wake()}
+wake();addEventListener('scroll',wake,{passive:true});addEventListener('resize',wake);
 const no=new IntersectionObserver(a=>{if(a[0].isIntersecting){no.disconnect();if(!calm)count()}},{threshold:.35});no.observe($('#numbers'));
 const io=new IntersectionObserver(a=>a.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}));$$('.up').forEach(e=>io.observe(e));
+const ob=$('.orbit');new IntersectionObserver(a=>ob.style.animationPlayState=a[0].isIntersecting?'running':'paused').observe(ob);
 
 // Theme
 const tb=$('#theme'),name=()=>tb.setAttribute('aria-label',root.dataset.theme==='dark'?'Switch to light mode':'Switch to dark mode');name();
